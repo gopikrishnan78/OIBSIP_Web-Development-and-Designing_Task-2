@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribute Page</title>
+
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 80px 20px;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  color: var(--accent);
+}
+
+/* ---------- PARALLAX SECTION ---------- */
+.parallax {
+  height: 70vh;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/6/6e/A._P._J._Abdul_Kalam.jpg");
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parallax h2 {
+  background: rgba(15, 23, 42, 0.7);
+  padding: 20px 40px;
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 2.5rem;
+}
+
+/* ---------- TIMELINE ---------- */
+.timeline-container {
+  max-width: 1000px;
+  margin: auto;
+  position: relative;
+}
+
+/* Timeline base line */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: rgba(56, 189, 248, 0.2);
+  transform: translateX(-50%);
+}
+
+/* Animated progress line */
+.timeline-progress {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+
+/* Timeline items */
+.timeline-item {
+  width: 50%;
+  padding: 30px 40px;
+  position: relative;
+  opacity: 0;
+  transition: all 0.8s ease;
+}
+
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+  transform: translateX(-60px);
+}
+
+.timeline-item.right {
+  left: 50%;
+  text-align: left;
+  transform: translateX(60px);
+}
+
+.timeline-item.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Dots */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.timeline-item.left::after {
+  right: -9px;
+}
+
+.timeline-item.right::after {
+  left: -9px;
+}
+
+/* Cards */
+.timeline-content {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.timeline-content h3 {
+  color: var(--accent);
+  margin-top: 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .timeline-line,
+  .timeline-progress {
+    left: 20px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 60px;
+    text-align: left;
+  }
+
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+    transform: translateY(40px);
+  }
+
+  .timeline-item.show {
+    transform: translateY(0);
+  }
+
+  .timeline-item::after {
+    left: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Dr. A. P. J. Abdul Kalam</h1>
+  <p>
+    Aerospace Scientist • 11th President of India •  
+    Visionary Leader • Teacher of the Nation
+  </p>
+</header>
+
+
+<section class="parallax">
+  <h2>
+    “Dream is not what you see in sleep,  
+    Dream is something which doesn’t let you sleep.”
+  </h2>
+</section>
+
+<section>
+<div class="timeline-item left">
+  <div class="timeline-content">
+    <h3>1931 – Early Life</h3>
+    <p>
+      Dr. A. P. J. Abdul Kalam was born on 15 October 1931 in
+      Rameswaram, Tamil Nadu. Coming from a humble background,
+      he worked as a newspaper vendor in his childhood, which
+      taught him discipline, hard work, and self-reliance.
+    </p>
+  </div>
+</div>
+
+
+    <div class="timeline-item right">
+  <div class="timeline-content">
+    <h3>1960 – Education & Career</h3>
+    <p>
+      Kalam graduated in Aerospace Engineering from the
+      Madras Institute of Technology. He joined DRDO and later ISRO,
+      where he began his lifelong journey of contributing to
+      India’s scientific and defense advancements.
+    </p>
+  </div>
+</div>
+
+
+    <div class="timeline-item left">
+  <div class="timeline-content">
+    <h3>1980 – Space Achievements</h3>
+    <p>
+      He played a pivotal role in the development of India’s
+      first Satellite Launch Vehicle (SLV-III), which successfully
+      deployed the Rohini satellite into orbit, marking India’s
+      entry into space technology.
+    </p>
+  </div>
+</div>
+
+
+  <div class="timeline-item right">
+  <div class="timeline-content">
+    <h3>1998 – Missile Program</h3>
+    <p>
+      Known as the “Missile Man of India,” Dr. Kalam was the
+      chief architect of India’s Integrated Guided Missile
+      Development Program and played a key role in the
+      Pokhran-II nuclear tests.
+    </p>
+  </div>
+</div>
+
+
+  <div class="timeline-item left">
+  <div class="timeline-content">
+    <h3>2002–2007 – President of India</h3>
+    <p>
+      Dr. Kalam served as the 11th President of India and became
+      known as the “People’s President.” He emphasized youth
+      empowerment, education, innovation, and national development
+      through his vision of India 2020.
+    </p>
+  </div>
+</div>
+
+
+   <div class="timeline-item right">
+  <div class="timeline-content">
+    <h3>2015 – Eternal Inspiration</h3>
+    <p>
+      Dr. Kalam passed away while delivering a lecture to students
+      at IIM Shillong. He lived and departed doing what he loved
+      most—teaching and inspiring young minds—leaving behind a
+      legacy of integrity, humility, and knowledge.
+    </p>
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<script>
+/* ---------- TIMELINE ITEM ANIMATION ---------- */
+const items = document.querySelectorAll(".timeline-item");
+
+const itemObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.3 });
+
+items.forEach(item => itemObserver.observe(item));
+
+/* ---------- PROGRESS LINE ANIMATION ---------- */
+const timeline = document.querySelector(".timeline-container");
+const progressLine = document.querySelector(".timeline-progress");
+
+window.addEventListener("scroll", () => {
+  const rect = timeline.getBoundingClientRect();
+  const windowHeight = window.innerHeight;
+
+  if (rect.top < windowHeight && rect.bottom > 0) {
+    const visible = Math.min(windowHeight - rect.top, rect.height);
+    const percent = Math.max(0, visible / rect.height);
+    progressLine.style.height = `${percent * 100}%`;
+  }
+});
+</script>
+
+</body>
+</html>
